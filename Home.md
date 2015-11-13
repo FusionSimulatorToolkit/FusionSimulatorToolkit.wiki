@@ -4,7 +4,7 @@
 
     FusionTranscriptSimulator RESOURCES/gencode.v19.annotation.gff3 Hg19.fa 100 > chims.fasta
 
-## Combine Fusion Transcripts With Reference cDNAs
+## Combine fusion transcripts with reference cDNAs
 
     cat chims.fa ref_trans.cdna > combined.transcripts.fasta
 
@@ -35,3 +35,5 @@
                               target.forSimulation.RSEM.isoforms.results\
                               0.01  30000000  sim_reads
 
+
+And that's it.  Now you have simulated fusion transcript and simulated RNA-Seq reads.
