@@ -1,6 +1,17 @@
 # Fusion Transcript Simulation Toolkit
 
+The Fusion Transcript Simulation Toolkit can be used to generate a set of fusion transcripts between coding genes by randomly selecting pairs of reference gene annotations and fusing an exon from the first partner to an exon from the second partner.  Exons are required to have consensus splice sites, and each gene can be used only once as a fusion partner in the simulation.   Simulated RNA-Seq reads are generated for fusion transcripts by leveraging the RSEM software and an expression profile based on a genuine RNA-Seq data set.
+
+The following software are required in addition to the scripts provided here:
+
+* [RSEM](http://deweylab.github.io/RSEM/)
+* [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki)
+
+For additional genome resource data, an Hg19 reference data bundle is available as [Hg19_CTAT_resource_lib.tar.gz](https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/Hg19_CTAT_resource_lib.tar.gz).
+
 ## Generate fusions between coding exons of randomly selected pairs of genes
+
+The following will generate a set of 100 fusion transcripts, based on the gff3-formatted gencode v19 annotation file provided (see RESOURCES/ subdirectory) and the Hg19 reference genome sequence.
 
     FusionTranscriptSimulator RESOURCES/gencode.v19.annotation.gff3 Hg19.fa 100 > chims.fasta
 
@@ -11,6 +22,8 @@ An example fusion transcript:
 >APOM|ENSG00000204444.6--SLC16A5|ENSG00000170190.11 APOM|ENST00000375918.2--SLC16A5|ENST00000578376.1 chr6:31620193-31620328,31624249-31624403,31625002-31625075,31625157-31625255[+] chr17:73089684-73089930,73094133-73094276,73096102-73096911,73100065-73100275[+] FusedAt:464
 CCCCAAACCTGCCACCGACGGCCACTTCCGTTTCCCCGATAGTATTTGGGGATCTCGAAGCGATACTTCCGGCTCCCCCCAGGTCCCCAAGCTTTACTTTTGTGGGGCACGACGAGAAAGTCCGCAGCCCCAAACATTCCCAGAGGTCCACTTGGGCCAGTGGTACTTTATCGCAGGGGCAGCTCCCACCAAGGAGGAGTTGGCAACTTTTGACCCTGTGGACAACATTGTCTTCAATATGGCTGCTGGCTCTGCCCCGATGCAGCTCCACCTTCGTGCTACCATCCGCATGAAAGATGGGCTCTGTGTGCCCCGGAAATGGATCTACCACCTGACTGAAGGGAGCACAGATCTCAGAACTGAAGGCCGCCCTGACATGAAGACTGAGCTCTTTTCCAGCTCATGCCCAGGTGGAATCATGCTGAATGAGACAGGCCAGGGTTACCAGCGCTTTCTCCTCTACAgcagcagccacattggcagtgaggccgtggcagcgtcggcagcagaggatgccccaggccctggagcgtgcagatggcagctgggcctgggtggtgctgctggccaccatggtgacccagggcctcaccctgggcttccccacgtgtatcggcatcttcttcactgaattgcaatgggagttccaggccagcaacagcgagacctcttggttcccctccatcctcacggctgtgctccacatggcagggcccctgtgcagcatcctggtgggacgcttcggctgccgagtgaccgtgatgctggggggcgtgctggccagcctgggcatggtggccagctccttctctcacaacctcagccagctctacttcacagcaggattcatcacaggcctgggcatgtgcttcagcttccagtcaagcatcacggtgctgggcttctactttgtccgccggcgggtgctggccaacgcgctggcctcgatgggcgtctccctgggcatcaccctctggccgctgctctcccgctaccttctggagaacctgggctggaggggtaccttccttgtcttcggcgggatctttctccactgctgcatctgcggggccatcataaggcctgtggccaccagtgtggcccctgagaccaaagaatgtcccccgccacctcccgagacacctgcacttggctgcctggctgcatgcggccggaccatccagcgccacctggccttcgacatcctgcggcacaacacaggctactgcgtgtacatactgggtgtgatgtggtccgtcctgggcttcccactgccacaagtcttcctggtgccatatgccatgtggcacagcgtggacgagcagcaggcagccctcctcatctccatcatcggcttcagcaacatcttcctgaggcccctagccgggctgatggcaggacggccggcctttgctagccaccgcaagtacctgttcagcctggcactcctgctcaatgggctcactaacctggtgtgtgcggcatcaggtgacttctgggtgctcgtgggctactgcctggcgtacagcgtgtccatgagtggcatcggcgccctcatcttccaggttctcatggacatcgtccccatggatcagttccccagagccctgggactcttcactgtcctggacggccttgctttcctcatctccccaccactggccgggttgctcctggacgccaccaacaactttagctatgttttctacatgtccagcttcttcctcatctcagctgccctcttcatgggtggcagcttctacgccctgcagaagaaggagcaaggcaagcaggctgtcgcggcggatgccctggagcgggatcttttcttggaagccaaagacggtcctgggaagcaacggtcccctgagatcat
 ```
+
+The fusion pair info is provided in the header, and the sequences of the transcripts that are derived from each of the fusion partners are provided in a different case (upper vs. lower).
 
 
 ## Combine fusion transcripts with reference cDNAs
