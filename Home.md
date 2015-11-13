@@ -6,6 +6,7 @@ The following software are required in addition to the scripts provided here:
 
 * [RSEM](http://deweylab.github.io/RSEM/)
 * [Trinity](https://github.com/trinityrnaseq/trinityrnaseq/wiki)
+* [Bowtie-1](http://bowtie-bio.sourceforge.net/index.shtml)
 
 For additional genome resource data, an Hg19 reference data bundle is available as [Hg19_CTAT_resource_lib.tar.gz](https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/Hg19_CTAT_resource_lib.tar.gz).
 
@@ -28,9 +29,13 @@ The fusion pair info is provided in the header, and the sequences of the transcr
 
 ## Combine fusion transcripts with reference cDNAs
 
+Before we can simulate RNA-Seq reads, we need to combine the simulated fusion transcripts with a reference cDNA fasta file containing the 'normal' transcript sequences:
+
     cat chims.fa ref_trans.cdna > combined.transcripts.fasta
 
 ## Quantify transcripts based on a genuine RNA-Seq data set
+
+Now run RSEM using a utility included in the Trinity software package like so:
 
        $TRINITY_HOME/util/align_and_estimate_abundance.pl \
                     --transcripts combined.transcripts.fasta \
@@ -45,12 +50,18 @@ The fusion pair info is provided in the header, and the sequences of the transcr
 
 ## Simulate a broad range of expression levels for the fusion transcripts
 
+Using the RSEM estimated abundances as a guide, we'll adjust the expression levels for the fusion transcripts, assigning them expression values that span a broad range from lowly to highly expressed.
+
       simulate_fusion_trans_expr_vals.pl \
            RSEM_outdir/RSEM.isoforms.results \
            combined_transcripts.fasta \
         > target.forSimulation.RSEM.isoforms.results
 
+The 'target.forSimulation.RSEM.isoforms.results' file now contains our targeted expression levels for simulated RNA-Seq data.
+
 ## Simulate RNA-Seq reads using RSEM
+
+Run the following tool included in the RSEM package to simulate reads.  In this case, we simulate 30M paired-end reads.
 
          rsem-simulate-reads combined.transcripts.fasta.RSEM \
                               RSEM_outdir/RSEM.stat/RSEM.model \
