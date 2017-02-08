@@ -95,4 +95,3 @@ An example few records of the updated fastq files is as follows:
     @>)<;6;05A:CBDDDDCGDDDDD;9?DDC>AAHBF*:?C(;<?DD:CDB>?>>@?@7?97?CC<;;7<?FFHFBC?99@@A>CCFFIJGIIIGBCCHGGI
 
 
-and that's all folks!
