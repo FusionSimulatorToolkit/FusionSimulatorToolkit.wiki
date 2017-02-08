@@ -69,4 +69,30 @@ Run the following tool included in the RSEM package to simulate reads.  In this 
                               0.01  30000000  sim_reads
 
 
-And that's it.  Now you have simulated fusion transcripts and simulated RNA-Seq reads.
+Now you have simulated fusion transcripts and simulated RNA-Seq reads.
+
+## Rename read names according to target transcripts
+
+This step will make it easier for you to track where each read was derived.
+
+     util/rename_fq_reads_by_target_trans_acc.direct.pl combined.transcripts.fasta.RSEM.idx.fa sim_reads_1.fq sim_reads_2.fq
+
+and this will generate files: sim_reads_1.fq.renamed.fq and sim_reads_2.fq.renamed.fq, which now include the actual targeted transcript identifier within the name of the read - along with info about the position where the read was derived (see RSEM documentation for more info).
+
+An example few records of the updated fastq files is as follows:
+
+    @RPL10|ENST00000436473.1:0_0_150884_121_369/1
+    TGCCGAGGTGTCCCTGATGCCAAGATCCGAATTTTTNACCTGGGNCGGATTAAGACTAACTTGGAGGAGTTTACGCTTTGTGGCAACACGGTGTCAGATGA
+    +
+    @FBCCCFFDCCCA########################################################################################
+    @MT-CO3|ENST00000362079.2:1_1_96525_560_211/1
+    CAGGTGGTGTGTGGTGGCCTTGGTATGTGCTTTCTCGTGTTACATCGCGCCACCATTGGTATATGGTTAGTGTGTTGGTTAGTAGGCCTAGTATGAGGAGC
+    +
+    CDDFA>@@FCDDB9<DDDDDBDDDHHHGHJJJJIJJGGE<?AFFFEEDDEDDDDDDAHEHHHEEEFFHHIIIJJJJIIJJJJJIIEEDFHGGIJJJJHHA<
+    @CTC-444N24.11|ENST00000593427.1:2_0_40629_3183_134/1
+    GAAACTCTCATCTTTATAAAAAGTAATATTAAAATTTTTAAAAGTGTATAAACTGTAAAGTATATTTTACTGGTGTTTTCTTCCTTATTCCTACTTGTCAG
+    +
+    @>)<;6;05A:CBDDDDCGDDDDD;9?DDC>AAHBF*:?C(;<?DD:CDB>?>>@?@7?97?CC<;;7<?FFHFBC?99@@A>CCFFIJGIIIGBCCHGGI
+
+
+and that's all folks!
