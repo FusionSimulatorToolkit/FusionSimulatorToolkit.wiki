@@ -69,4 +69,4 @@ Run the following tool included in the RSEM package to simulate reads.  In this 
                               0.01  30000000  sim_reads
 
 
-And that's it.  Now you have simulated fusion transcript and simulated RNA-Seq reads.
+And that's it.  Now you have simulated fusion transcripts and simulated RNA-Seq reads.
