@@ -128,6 +128,7 @@ FusionSimulatorToolkit/util/sim_and_extract_brkpt_supporting_n_refuting_reads.Pa
  /home/unix/bhaas/GITHUB/CTAT_FUSIONS/FusionSimulatorToolkit/util/sim_and_extract_brkpt_supporting_n_refuting_reads.SingleEnd.pl ../../sim_fusions_100cnt.fasta r70SE 70
 ```
 >parameters include output prefix 'r70[PS]E' or whatever you'd like to use, and the length of the reads to simulate.
+>wgsim-trans simulates reads for each transcript according to a random level of coverage from 1x to 100x
 
 Outputs include the fastq files and a 'r70[PS]E.frag_stats' file. Reads are limited to fusion evidence or counter-evidence (supporting either the unfused partners), and the frag_stats file indicates the counts of corresponding read types.  For example:
 
