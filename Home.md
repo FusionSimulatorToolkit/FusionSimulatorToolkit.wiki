@@ -110,3 +110,27 @@ FusionSimulatorToolkit/FusionTranscriptSimulator.include_unfused.pl --num_chimer
 
 >Note, the above assumes you have a [CTAT genome library](https://github.com/STAR-Fusion/STAR-Fusion/wiki/STAR-Fusion-release-and-CTAT-Genome-Lib-Compatibility-Matrix) installed for use with either STAR-Fusion or FusionInspector and the env var CTAT_GENOME_LIB set to its path.
 
+The above simulates fusions and also includes the fusion partner unfused cDNA sequences, all to be used as targets for simulating RNA-seq.  Two output files are generated:
+
+```
+sim_fusions_100cnt.fasta : fusion transcripts and unfused fusion partner transcripts
+sim_fusions_100cnt.fusion_list  :  the list of fusion pairs (can be used as input to FusionInspector)
+```
+
+Reads are then simulated leveraging wgsim-trans like so:
+
+
+```
+# For paired-end reads:
+FusionSimulatorToolkit/util/sim_and_extract_brkpt_supporting_n_refuting_reads.PairedEnd.pl ../sim_fusions_100cnt.fasta r70PE 70
+
+# For single-end reads:
+ /home/unix/bhaas/GITHUB/CTAT_FUSIONS/FusionSimulatorToolkit/util/sim_and_extract_brkpt_supporting_n_refuting_reads.SingleEnd.pl ../../sim_fusions_100cnt.fasta r70SE 70
+```
+>parameters include output prefix 'r70[PS]E' or whatever you'd like to use, and the length of the reads to simulate.
+
+Outputs include the fastq files and a 'r70[PS]E.frag_stats' file. Reads are limited to fusion evidence or counter-evidence (supporting either the unfused partners), and the frag_stats file indicates the counts of corresponding read types.  For example:
+
+```
+
+
