@@ -132,5 +132,17 @@ FusionSimulatorToolkit/util/sim_and_extract_brkpt_supporting_n_refuting_reads.Pa
 Outputs include the fastq files and a 'r70[PS]E.frag_stats' file. Reads are limited to fusion evidence or counter-evidence (supporting either the unfused partners), and the frag_stats file indicates the counts of corresponding read types.  For example:
 
 ```
+fusion_name                                                split  spanning  left_gene                     counter_left  right_gene                      counter_right
+RGS19|ENSG00000171700.12--ARHGAP39|ENSG00000147799.10      6      20        RGS19|ENSG00000171700.12      260           ARHGAP39|ENSG00000147799.10     72
+CHST9|ENSG00000154080.11--PRSS57|ENSG00000185198.10        3      264       CHST9|ENSG00000154080.11      185           PRSS57|ENSG00000185198.10       289
+ARX|ENSG00000004848.6--BTG1|ENSG00000133639.4              37     179       ARX|ENSG00000004848.6         95            BTG1|ENSG00000133639.4          101
+ABHD17C|ENSG00000136379.10--ATP8B1|ENSG00000081923.9       24     111       ABHD17C|ENSG00000136379.10    452           ATP8B1|ENSG00000081923.9        369
+FLG2|ENSG00000143520.6--ZBTB8A|ENSG00000160062.13          41     102       FLG2|ENSG00000143520.6        165           ZBTB8A|ENSG00000160062.13       297
+IL36G|ENSG00000136688.9--LSM4|ENSG00000130520.9            22     130       IL36G|ENSG00000136688.9       126           LSM4|ENSG00000130520.9          11
+TRIM49D2|ENSG00000233802.7--FAM120A|ENSG00000048828.15     64     180       TRIM49D2|ENSG00000233802.7    174           FAM120A|ENSG00000048828.15      249
+PTRF|ENSG00000177469.12--GOPC|ENSG00000047932.12           52     253       PTRF|ENSG00000177469.12       21            GOPC|ENSG00000047932.12         342
+```
+
+
 
 
