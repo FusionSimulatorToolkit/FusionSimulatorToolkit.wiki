@@ -1,5 +1,7 @@
 # Fusion Transcript Simulation Toolkit
 
+## Fusion and RNA-Seq Simulation Leveraging RSEM
+
 The Fusion Transcript Simulation Toolkit can be used to generate a set of fusion transcripts between coding genes by randomly selecting pairs of reference gene annotations and fusing an exon from the first partner to an exon from the second partner.  Exons are required to have consensus splice sites, and each gene can be used only once as a fusion partner in the simulation.   Simulated RNA-Seq reads are generated for fusion transcripts by leveraging the RSEM software and an expression profile based on a genuine RNA-Seq data set.
 
 The following software are required in addition to the scripts provided here:
@@ -10,7 +12,7 @@ The following software are required in addition to the scripts provided here:
 
 For additional genome resource data, an Hg19 reference data bundle is available as [Hg19_CTAT_resource_lib.tar.gz](https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/Hg19_CTAT_resource_lib.tar.gz).
 
-## Generate fusions between coding exons of randomly selected pairs of genes
+### Generate fusions between coding exons of randomly selected pairs of genes
 
 The following will generate a set of 100 fusion transcripts, based on the gff3-formatted gencode v19 annotation file provided (see RESOURCES/ subdirectory) and the Hg19 reference genome sequence.
 
@@ -27,7 +29,7 @@ CCCCAAACCTGCCACCGACGGCCACTTCCGTTTCCCCGATAGTATTTGGGGATCTCGAAGCGATACTTCCGGCTCCCCCC
 The fusion pair info is provided in the header, and the sequences of the transcripts that are derived from each of the fusion partners are provided in a different case (upper vs. lower).
 
 
-## Combine fusion transcripts with reference cDNAs
+### Combine fusion transcripts with reference cDNAs
 
 Before we can simulate RNA-Seq reads, we need to combine the simulated fusion transcripts with a reference cDNA fasta file containing the 'normal' transcript sequences:
 
@@ -48,7 +50,7 @@ Now run RSEM using a utility included in the Trinity software package like so:
                     --output_dir RSEM_outdir
 
 
-## Simulate a broad range of expression levels for the fusion transcripts
+### Simulate a broad range of expression levels for the fusion transcripts
 
 Using the RSEM estimated abundances as a guide, we'll adjust the expression levels for the fusion transcripts, assigning them expression values that span a broad range from lowly to highly expressed.
 
@@ -71,7 +73,7 @@ Run the following tool included in the RSEM package to simulate reads.  In this 
 
 Now you have simulated fusion transcripts and simulated RNA-Seq reads.
 
-## Rename read names according to target transcripts
+### Rename read names according to target transcripts
 
 This step will make it easier for you to track where each read was derived.
 
@@ -94,4 +96,17 @@ An example few records of the updated fastq files is as follows:
     +
     @>)<;6;05A:CBDDDDCGDDDDD;9?DDC>AAHBF*:?C(;<?DD:CDB>?>>@?@7?97?CC<;;7<?FFHFBC?99@@A>CCFFIJGIIIGBCCHGGI
 
+
+
+## Fusion and RNA-seq simulation using wgsim-trans
+
+We developed another fusion and RNA-seq simulator for evaluating [FusionInspector](https://github.com/FusionInspector/FusionInspector/wiki), focused on examining capture of evidence reads supporting the fusion transcript and those reads that support the unfused fusion partners. This system leverages [wgsim-trans](https://github.com/trinityrnaseq/wgsim-trans) for simulating RNA-seq reads from target transcript sequences.
+
+Fusion transcripts are first simulated using:
+
+```
+FusionSimulatorToolkit/FusionTranscriptSimulator.include_unfused.pl --num_chimeras 100 --out_prefix sim_fusions_100cnt
+```
+
+>Note, the above assumes you have a [CTAT genome library](https://github.com/STAR-Fusion/STAR-Fusion/wiki/STAR-Fusion-release-and-CTAT-Genome-Lib-Compatibility-Matrix) installed for use with either STAR-Fusion or FusionInspector and the env var CTAT_GENOME_LIB set to its path.
 
