@@ -49,6 +49,7 @@ Now run RSEM using a utility included in the Trinity software package like so:
                     --right adipose-ERR030880_2.fastq.gz.revised.gz \
                     --output_dir RSEM_outdir
 
+>Use your own fastq files in the above that have the read length and sequence quality characteristics that will serve the basis for modeling the simulated reads.
 
 ### Simulate a broad range of expression levels for the fusion transcripts
 
