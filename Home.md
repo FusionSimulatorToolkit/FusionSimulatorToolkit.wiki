@@ -45,8 +45,8 @@ Now run RSEM using a utility included in the Trinity software package like so:
                     --aln_method bowtie \
                     --prep_reference \
                     --seqType fq \
-                    --left adipose-ERR030880_1.fastq.gz.revised.gz \
-                    --right adipose-ERR030880_2.fastq.gz.revised.gz \
+                    --left rnaseq_1.fastq.gz \
+                    --right rnaseq_2.fastq.gz \
                     --output_dir RSEM_outdir
 
 >Use your own fastq files in the above that have the read length and sequence quality characteristics that will serve the basis for modeling the simulated reads.
