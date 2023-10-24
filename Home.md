@@ -80,7 +80,7 @@ This step will make it easier for you to track where each read was derived.
 
      util/rename_fq_reads_by_target_trans_acc.direct.pl combined.transcripts.fasta.RSEM.idx.fa sim_reads_1.fq sim_reads_2.fq
 
-and this will generate files: sim_reads_1.fq.renamed.fq and sim_reads_2.fq.renamed.fq, which now include the actual targeted transcript identifier within the name of the read - along with info about the position where the read was derived (see RSEM documentation for more info).
+and this will generate files: sim_reads_1.fq.renamed.fq and sim_reads_2.fq.renamed.fq, which now include the actual targeted transcript identifier within the name of the read - along with info about the position where the read was derived (see RSEM [rsem-simulate-reads documentation](https://deweylab.github.io/RSEM/README.html#simulation) for more info).
 
 An example few records of the updated fastq files is as follows:
 
